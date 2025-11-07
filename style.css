@@ -1,0 +1,385 @@
+/* style.css */
+
+/* Reset margin dan padding untuk seluruh elemen */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Tampilan umum body */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    padding: 20px;
+}
+
+/* Header dengan logo dan title */
+h1 {
+    font-size: 2.5rem;
+    color: #333;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Logo */
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header img {
+    width: 150px;
+    height: auto;
+}
+
+/* Tampilan tombol tambah data */
+.tambah-data-btn {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-bottom: 30px;
+    font-size: 18px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.tambah-data-btn:hover {
+    background-color: #45a049;
+    transform: translateY(-3px);
+}
+
+.tambah-data-btn:active {
+    transform: translateY(1px);
+}
+
+/* Tampilan tabel */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #ddd; /* Menambahkan border pada tabel */
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+th {
+    background-color: #4CAF50;
+    color: white;
+    font-weight: bold;
+    border-bottom: 2px solid #ddd; /* Garis bawah untuk header */
+}
+
+td {
+    background-color: #fafafa;
+    border-bottom: 1px solid #ddd; /* Garis bawah untuk tiap sel */
+}
+
+tr:nth-child(even) td {
+    background-color: #f1f1f1;
+}
+
+tr:hover td {
+    background-color: #e1e1e1;
+}
+
+/* Button untuk popup peta */
+button {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* Popup peta */
+.popup-container {
+    display: none;
+    position: fixed;
+    top: 10%;
+    left: 10%;
+    width: 80%;
+    height: 80%;
+    background-color: white;
+    padding: 20px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000; /* Pastikan popup memiliki z-index yang cukup tinggi */
+    overflow: auto;
+}
+
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999; /* Overlay harus berada di bawah popup */
+}
+
+.popup-container.active,
+.popup-overlay.active {
+    display: block; /* Menampilkan popup dan overlay ketika diberi kelas active */
+}
+
+/* Styling untuk tombol tutup di dalam popup */
+.popup-container button {
+    background-color: #f44336;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;  /* Memberikan jarak lebih dari konten lainnya */
+    margin-bottom: 10px; /* Tambahkan jarak bawah untuk tombol */
+}
+
+.popup-container button:hover {
+    background-color: #d32f2f;
+}
+
+
+/* Gaya umum untuk tombol */
+a {
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Gaya untuk tombol Edit */
+.edit-btn {
+    background-color: #4CAF50; /* Warna hijau */
+    color: white;
+    border: 2px solid #4CAF50;
+}
+
+.edit-btn:hover {
+    background-color: #45a049;
+    border-color: #45a049;
+}
+
+/* Gaya untuk tombol Hapus */
+.hapus-btn {
+    background-color: #f44336; /* Warna merah */
+    color: white;
+    border: 2px solid #f44336;
+}
+
+.hapus-btn:hover {
+    background-color: #e53935;
+    border-color: #e53935;
+}
+
+/* Menambahkan margin pada setiap tombol dalam tabel */
+table a {
+    margin: 5px;
+}
+
+/* Styling untuk overlay */
+.popup-overlay.active {
+    display: block;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+#map {
+    width: 100%;
+    height: 400px;
+}
+
+#popup-map {
+    width: 100%;
+    height: 100%;
+}
+
+/* Styling untuk Form */
+form {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 16px;
+}
+
+/* Label form */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Input form */
+input[type="text"], input[type="number"], input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+input[type="text"]:focus, input[type="number"]:focus, input[type="date"]:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+/* Tombol submit */
+input[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+input[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+/* Tampilan Tombol Kembali */
+.kembali-btn {
+    display: inline-block;
+    background-color: #f44336;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 18px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+    width: 100%;
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.kembali-btn:hover {
+    background-color: #d32f2f;
+}
+
+/* Styling untuk Tampilan Header */
+h1 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* Styling untuk Container */
+.container {
+    width: 100%;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+/* Gaya untuk form filter khusus */
+.filter-form {
+    margin: 20px 0;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Memberi jarak antar elemen dalam form */
+}
+
+/* Gaya untuk label tahun dalam filter */
+.filter-form label {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Gaya untuk dropdown tahun */
+.filter-form select {
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: 150px; /* Menentukan lebar dropdown */
+}
+
+/* Gaya untuk tombol filter */
+.filter-form input[type="submit"] {
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    background-color: #4CAF50;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Efek hover pada tombol filter */
+.filter-form input[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+/* Styling untuk pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.pagination a {
+    margin: 0 5px;
+    padding: 8px 16px;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.pagination a:hover {
+    background-color: #45a049;
+}
+
+.pagination a.disabled {
+    background-color: #e0e0e0;
+    color: #9e9e9e;
+    cursor: not-allowed;
+}
+
+.pagination .current {
+    background-color: #3e8e41;
+}
